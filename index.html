@@ -673,10 +673,9 @@ form .risk{grid-column:1/-1;text-align:center;margin-top:-2px}
       <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button>
     </div>
     <form id="reg" novalidate>
-      <div class="f"><label for="first_name">First Name</label><input id="first_name" name="first_name" type="text" autocomplete="given-name" required><span class="err">Please add your first name.</span></div>
-      <div class="f"><label for="birth_month">Birth Month</label><select id="birth_month" name="birth_month" required><option value="" selected disabled>Choose</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select><span class="err">Please pick a month.</span></div>
+      <div class="f full"><label for="full_name">Full Name</label><input id="full_name" name="full_name" type="text" autocomplete="name" required><span class="err">Please add your first and last name.</span></div>
+      <div class="f full"><label for="email">Email Address</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required><span class="err">Please add a working email address.</span></div>
       <div class="f full"><label for="phone">Phone Number <i>(for a reminder)</i></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><span class="err">Please add a 10-digit phone number.</span></div>
-      <div class="f full"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required><span class="err">Please add a working email address.</span></div>
       <button class="btn" type="submit"><span data-cta>Save My Seat</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
       <p class="risk" data-under>30 minutes. No cost. Watch online or call in.</p>
       <p class="consent">By saving your seat you agree to get reminders about this class by text and email. Message and data rates may apply. Reply STOP to opt out.</p>
@@ -723,7 +722,7 @@ var CONFIG = {
   var form=$('#reg'), dlg=$('#dlg');
   function openDlg(){
     if(dlg.showModal)dlg.showModal(); else dlg.setAttribute('open','');
-    setTimeout(function(){$('#first_name').focus()},80);
+    setTimeout(function(){$('#full_name').focus()},80);
   }
   function closeDlg(){ if(dlg.close)dlg.close(); else dlg.removeAttribute('open'); }
   dlg.addEventListener('click',function(e){if(e.target===dlg)closeDlg()});
@@ -738,8 +737,7 @@ var CONFIG = {
   });
 
   var rules={
-    first_name:function(v){return v.trim().length>0},
-    birth_month:function(v){return !!v},
+    full_name:function(v){return /\S+\s+\S+/.test(v.trim())},
     phone:function(v){return v.replace(/\D/g,'').length===10},
     email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())}
   };
@@ -751,7 +749,7 @@ var CONFIG = {
   });
 
   /* Prefill from a GHL link: ?first_name=&email=&phone= */
-  try{var q=new URLSearchParams(location.search);['first_name','email','phone'].forEach(function(k){if(q.get(k)){form[k].value=q.get(k);if(k==='phone')ph.dispatchEvent(new Event('input'))}})}catch(e){}
+  try{var q=new URLSearchParams(location.search);['full_name','email','phone'].forEach(function(k){if(q.get(k)){form[k].value=q.get(k);if(k==='phone')ph.dispatchEvent(new Event('input'))}})}catch(e){}
 
   var sending=false;
   form.addEventListener('submit',function(e){
@@ -759,13 +757,14 @@ var CONFIG = {
     var els=$$('input,select',form), bad=els.filter(function(el){return !check(el)});
     if(bad.length){bad[0].focus();return;}
     sending=true; var btn=$('button[type=submit]',form); btn.disabled=true; $('[data-cta]',btn).textContent='Saving Your Seat';
+    var full=form.full_name.value.trim().replace(/\s+/g,' '), sp=full.indexOf(' ');
     var q2=new URLSearchParams(location.search), data={
-      first_name:form.first_name.value.trim(), phone:'+1'+form.phone.value.replace(/\D/g,''), email:form.email.value.trim(),
-      birth_month:form.birth_month.value, source:'T65 Veteran Webinar', page:location.origin+location.pathname,
+      full_name:full, first_name:full.slice(0,sp), last_name:full.slice(sp+1), phone:'+1'+form.phone.value.replace(/\D/g,''), email:form.email.value.trim(),
+      source:'T65 Veteran Webinar', page:location.origin+location.pathname,
       event_start:CONFIG.EVENT_START||'', submitted_at:new Date().toISOString()
     };
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){if(q2.get(k))data[k]=q2.get(k)});
-    try{sessionStorage.setItem('valor_seat',JSON.stringify({first_name:data.first_name,birth_month:data.birth_month}))}catch(e){}
+    try{sessionStorage.setItem('valor_seat',JSON.stringify({first_name:data.first_name}))}catch(e){}
     var go=function(){location.href=CONFIG.THANKS};
     if(!CONFIG.WEBHOOK){try{localStorage.setItem('valor_preview_lead',JSON.stringify(data))}catch(e){} setTimeout(go,350); return;}
     /* Never make them wait on the webhook: move on after 1.8s either way */
