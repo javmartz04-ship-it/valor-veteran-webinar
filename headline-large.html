@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Medicare Class for Veterans Turning 65 | Valor Insurance Solutions</title>
+<meta name="description" content="A free 30-minute class for veterans turning 65 in the next 12 months. Keep your VA care, add Medicare with no penalty, and see how the Part B giveback works.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/valor-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Mono:wght@500;600&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/vet-portrait.webp" imagesrcset="assets/vet-portrait-640.webp 640w, assets/vet-portrait.webp 1120w" imagesizes="(max-width:980px) 88vw, 500px">
+<style>
+/* Tokens. Navy and red are sampled from the Valor Insurance Solutions logo file
+   (navy 7,34,64 / red 163,23,32). Paper is a warm service-record stock. */
+:root{
+  --navy:#072240;
+  --navy-2:#0E3157;
+  --navy-3:#16406F;
+  --navy-deep:#030F1E;
+  --red:#A31720;
+  --red-hi:#C01E29;
+  --red-press:#86111A;
+  --paper:#F5F1E8;
+  --paper-2:#EDE7DA;
+  --white:#FFFFFF;
+  --ink:#072240;
+  --body:#2B3A52;
+  --muted:#5A6577;
+  --line:rgba(7,34,64,.17);
+  --line-soft:rgba(7,34,64,.09);
+  --w92:rgba(255,255,255,.92);
+  --w72:rgba(255,255,255,.74);
+  --w50:rgba(255,255,255,.52);
+  --w16:rgba(255,255,255,.16);
+  --w08:rgba(255,255,255,.08);
+  --disp:"Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --sten:"Stardos Stencil","Archivo",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --spring:cubic-bezier(.32,.72,0,1);
+  --gut:max(32px,env(safe-area-inset-left));
+  --cut:12px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--disp);font-size:19px;line-height:1.58;color:var(--body);background:var(--paper);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--disp);font-stretch:88%;font-weight:800;color:var(--ink);text-wrap:balance}
+.wrap{width:100%;max-width:1264px;margin:0 auto;padding-left:var(--gut);padding-right:max(32px,env(safe-area-inset-right))}
+
+/* Service-ribbon tick, used in place of an eyebrow dot */
+.rib{display:inline-block;flex:none;width:30px;height:9px;border-radius:1px;
+  background:linear-gradient(90deg,var(--red) 0 26%,#fff 26% 37%,var(--navy-3) 37% 63%,#fff 63% 74%,var(--red) 74%);box-shadow:0 0 0 1px rgba(7,34,64,.25)}
+.label{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
+.label b{font-weight:600;color:var(--ink)}
+.on-navy .label{color:var(--w72)}
+.on-navy .label b{color:#fff}
+
+/* Button: chamfered slab with a nested arrow block */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:18px;min-height:68px;padding:8px 8px 8px 30px;border:0;background:none;color:#fff;
+  font-family:var(--disp);font-stretch:92%;font-size:21px;font-weight:800;letter-spacing:.2px;line-height:1.1;text-align:left;cursor:pointer;
+  filter:drop-shadow(0 16px 22px rgba(163,23,32,.42));transition:transform .5s var(--spring),filter .5s var(--spring);-webkit-tap-highlight-color:transparent}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--red-hi),var(--red) 58%,#8F141C);
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));transition:filter .4s var(--spring)}
+.btn i{display:grid;place-items:center;flex:none;width:52px;height:52px;margin-left:auto;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:transform .5s var(--spring),background-color .4s var(--spring)}
+.btn i svg{width:22px;height:22px;transition:transform .5s var(--spring)}
+@media (hover:hover){
+  .btn:hover{transform:translateY(-2px);filter:drop-shadow(0 22px 26px rgba(163,23,32,.5))}
+  .btn:hover::before{filter:brightness(1.08)}
+  .btn:hover i{background:rgba(255,255,255,.24)}
+  .btn:hover i svg{transform:translateX(4px)}
+}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.yr:focus-visible,.x:focus-visible{outline:3px solid #F4B41A;outline-offset:3px}
+.btn[disabled]{opacity:.75;cursor:default}
+.risk{font-size:16px;line-height:1.45;color:var(--muted)}
+.on-navy .risk{color:var(--w72)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;color:var(--w92);
+  background:radial-gradient(90% 80% at 16% -10%,#184577,#0C2F58 30%,var(--navy) 62%,var(--navy-deep))}
+.hero-flag{position:absolute;inset:0 0 0 34%;background:url(assets/flag-stars.webp) 60% 30%/cover no-repeat;opacity:.5;
+  -webkit-mask-image:linear-gradient(100deg,transparent 4%,#000 62%);mask-image:linear-gradient(100deg,transparent 4%,#000 62%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:220px;background:linear-gradient(to bottom,transparent,rgba(3,15,30,.86));pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 496px;column-gap:76px;align-items:start;padding-bottom:72px}
+.top{display:flex;align-items:flex-start;gap:22px}
+.plate{flex:none;background:#fff;padding:14px 16px 20px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px))}
+.plate img{width:104px;height:auto}
+.top .label{margin-top:44px}
+h1{color:#fff;margin-top:30px;font-size:42px;line-height:1.1;font-weight:850;font-stretch:84%;letter-spacing:-.9px;max-width:15.2em}
+h1 span{display:block}
+.h-pay{margin-top:10px;line-height:1.34}
+.h-pay em{font-style:normal;color:#fff;background:var(--red);padding:.02em .28em .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sub{margin-top:22px;font-size:19.5px;line-height:1.56;max-width:32.5em;color:var(--w72)}
+.sub strong{color:#fff;font-weight:700}
+.act{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;margin-top:28px}
+.act .risk{max-width:13.5em}
+.hostline{display:flex;align-items:center;gap:14px;margin-top:34px;padding-top:22px;border-top:1px solid var(--w16);max-width:600px}
+.hostline img{width:54px;height:54px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.hostline b{display:block;font-size:17px;font-weight:700;color:#fff;line-height:1.25}
+.hostline span{display:block;font-size:15px;color:var(--w72);line-height:1.35}
+
+/* Hero visual: the reader's portrait with the problem stamped on it and the answer in front */
+.vis{position:relative;margin-top:64px}
+.frame{position:relative;padding:8px;background:var(--w08);box-shadow:0 0 0 1px var(--w16),0 60px 90px -40px rgba(0,0,0,.8);border-radius:6px}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.frame::after{content:"";position:absolute;inset:8px;border-radius:2px;background:linear-gradient(to top,rgba(4,18,36,.8),rgba(4,18,36,.12) 42%,transparent 60%);pointer-events:none}
+.tab{position:absolute;top:8px;left:8px;z-index:2;padding:9px 16px 8px 14px;background:var(--navy);color:#fff;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+.stamp{position:absolute;top:44px;right:-26px;z-index:3;transform:rotate(7deg);padding:5px;border:3px solid var(--red-hi);border-radius:5px;background:rgba(255,255,255,.95);box-shadow:0 18px 30px -14px rgba(0,0,0,.6)}
+.stamp div{border:1.5px solid var(--red-hi);border-radius:2px;padding:8px 16px 7px;text-align:center;color:var(--red);font-family:var(--sten);line-height:1}
+.stamp small{display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase}
+.stamp b{display:block;font-size:46px;letter-spacing:.5px;margin:5px 0 3px}
+.duo{position:absolute;left:-58px;bottom:-44px;z-index:3;width:340px;height:266px}
+.idc{position:absolute;width:258px;aspect-ratio:1.586;border-radius:11px;background:#fff;overflow:hidden;box-shadow:0 30px 46px -22px rgba(0,0,0,.75),0 0 0 1px rgba(7,34,64,.14)}
+.idc.va{left:0;top:0}
+.idc.mc{right:0;bottom:0}
+.idc-bar{height:24%;display:flex;align-items:center;justify-content:space-between;padding:0 7%;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#fff}
+.va .idc-bar{background:var(--navy)}
+.mc .idc-bar{background:var(--red)}
+.idc-body{padding:6% 7% 0}
+.idc-body b{display:block;font-size:20px;font-weight:800;font-stretch:88%;line-height:1.1;letter-spacing:-.3px;color:var(--ink)}
+.idc-body span{display:block;margin-top:4px;font-size:13.5px;line-height:1.3;color:var(--body)}
+.idc-foot{position:absolute;left:7%;right:7%;bottom:9%;display:flex;gap:6px}
+.idc-foot i{height:7px;border-radius:2px;background:rgba(7,34,64,.13);flex:1}
+.idc-foot i:first-child{flex:2.2}
+.cap{position:absolute;right:26px;bottom:24px;z-index:2;text-align:right;color:#fff;font-size:15px;line-height:1.35;font-weight:600;max-width:11.5em}
+.cap b{display:block;font-family:var(--sten);font-size:30px;letter-spacing:.5px;line-height:1.05}
+
+/* Marquee */
+.belt{position:relative;z-index:2;background:var(--red);color:#fff;overflow:hidden;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(0,0,0,.25)}
+.belt-track{display:flex;width:max-content;animation:belt 46s linear infinite}
+.belt ul{display:flex;align-items:center;margin:0;padding:0;list-style:none;flex:none}
+.belt li{display:flex;align-items:center;gap:26px;padding:15px 0 13px 26px;font-family:var(--sten);font-size:21px;letter-spacing:2.2px;line-height:1;white-space:nowrap;text-transform:uppercase}
+.belt svg{width:15px;height:15px;fill:#fff;opacity:.85;margin-top:-2px}
+@keyframes belt{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.belt-track{animation:none}}
+
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(18px);filter:blur(6px);animation:rise 1s var(--spring) forwards}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.28s}.rise.d4{animation-delay:.38s}.rise.d5{animation-delay:.5s}
+  @keyframes rise{to{opacity:1;transform:none;filter:none}}
+  .stamp{animation:stamp .7s .95s var(--spring) both}
+  @keyframes stamp{from{opacity:0;transform:rotate(7deg) scale(1.7)}to{opacity:1;transform:rotate(7deg) scale(1)}}
+  .duo .va{animation:slide .9s .55s var(--spring) both}.duo .mc{animation:slide .9s .7s var(--spring) both}
+  @keyframes slide{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+}
+
+
+/* ---------- SECTIONS ---------- */
+.sec{position:relative;padding:112px 0}
+h2{font-size:52px;line-height:1.04;font-weight:850;font-stretch:84%;letter-spacing:-1px}
+h2 em{font-style:normal;color:#fff;background:var(--red);padding:.06em .3em .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sec .label{margin-bottom:20px}
+.on-navy h2,.on-navy h3{color:#fff}
+.bez{position:relative;padding:8px;background:#fff;border-radius:6px;box-shadow:0 0 0 1px var(--line-soft),0 44px 70px -44px rgba(7,34,64,.55)}
+.bez>img{width:100%;border-radius:2px}
+.cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px}
+.cta-row .risk{max-width:13.5em}
+
+/* 01 Situation */
+.sit{background:radial-gradient(120% 70% at 50% -10%,#FBF9F4,var(--paper) 50%,var(--paper-2))}
+.sit-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);column-gap:88px;align-items:center}
+.sit-copy p:not(.label){margin-top:22px;max-width:30.5em}
+.sit-photo{position:relative;margin-bottom:34px}
+.sit-photo .bez>img{aspect-ratio:4/3.5;object-fit:cover;object-position:50% 40%}
+.kick{position:absolute;left:-46px;bottom:-40px;width:min(372px,86%);margin:0;padding:26px 28px 26px;background:var(--navy);color:#fff;font-size:21.5px;line-height:1.32;font-weight:700;font-stretch:92%;
+  border-top:5px solid var(--red-hi);clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+
+/* Penalty selector */
+.calc{margin-top:118px;padding:8px;border-radius:8px;background:var(--navy);box-shadow:0 50px 80px -50px rgba(7,34,64,.7)}
+.calc-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);border:1px solid var(--w16);border-radius:3px;overflow:hidden;
+  background:radial-gradient(110% 130% at 0% -20%,#184577,#0C2F58 34%,var(--navy) 70%)}
+.calc-q{padding:46px 48px 44px}
+.calc-q h3{font-size:38px;line-height:1.08;letter-spacing:-.6px;margin-top:16px}
+.calc-q h3{max-width:13em}
+.calc-big{margin-top:18px;font-size:21px;line-height:1.42;color:#fff;font-weight:600;max-width:20em}
+.calc-rule{margin-top:14px;font-size:15px;line-height:1.5;color:var(--w72);max-width:28em}
+.calc-a{position:relative;display:flex;align-items:center;padding:40px 44px;background:rgba(3,15,30,.5);border-left:1px solid var(--w16)}
+.bars{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:14px}
+.bars li{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;column-gap:16px}
+.bars span{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--w92);white-space:nowrap}
+.bars i{grid-column:2;grid-row:1;height:44px;width:var(--w);min-width:10%;background:linear-gradient(90deg,var(--red),var(--red-hi));transform-origin:left;transition:transform 1.1s var(--spring)}
+.bars b{grid-column:2;grid-row:1;justify-self:start;margin-left:calc(var(--w) + 12px);font-family:var(--sten);font-size:30px;line-height:1;color:#fff;letter-spacing:.5px;white-space:nowrap}
+.bars li:last-child b{margin-left:0;justify-self:end;padding-right:14px}
+.js .calc:not(.in) .bars i{transform:scaleX(0)}
+.bars li:nth-child(2) i{transition-delay:.08s}.bars li:nth-child(3) i{transition-delay:.16s}.bars li:nth-child(4) i{transition-delay:.24s}.bars li:nth-child(5) i{transition-delay:.32s}
+
+/* 02 Two-Card Plan */
+.two{color:var(--w92);background:radial-gradient(100% 70% at 84% -6%,#184577,#0C2F58 30%,var(--navy) 62%,var(--navy-deep));overflow:hidden}
+.two::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(3,15,30,.6),transparent 22%);pointer-events:none}
+.two .wrap{position:relative}
+.two-top{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);column-gap:76px;align-items:center}
+.two h2 span{display:block}
+.two h2 span+span{margin-top:.2em}
+.two-top p:not(.label){margin-top:24px;max-width:30em;color:var(--w72)}
+.bigduo{position:relative;height:452px;max-width:540px;width:100%;margin-left:auto}
+.bigduo .idc{width:74%}
+.bigduo .idc-bar{font-size:12px;letter-spacing:2px}
+.bigduo .idc-body b{font-size:clamp(22px,2.5vw,31px)}
+.bigduo .idc-body span{font-size:17px;margin-top:8px}
+.bigduo .idc-foot i{height:9px}
+.plus{position:absolute;left:26%;top:44.5%;z-index:4;width:62px;height:62px;margin:-31px 0 0 -31px;display:grid;place-items:center;border-radius:50%;background:var(--navy);box-shadow:0 0 0 6px rgba(255,255,255,.14),0 14px 30px -8px rgba(0,0,0,.7);color:#fff}
+.plus svg{width:26px;height:26px}
+.until{margin-top:84px;border-top:1px solid var(--w16)}
+.until ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.until li{padding:30px 30px 4px 0}
+.until li+li{padding-left:30px;border-left:1px solid var(--w16)}
+.until svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.until b{display:block;margin-top:14px;font-size:23px;line-height:1.2;font-weight:800;font-stretch:88%;color:#fff}
+.until span{display:inline-block;margin-top:12px;padding:6px 12px 5px;background:var(--red);color:#fff;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%)}
+.carry{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:76px;align-items:start;margin-top:76px}
+.carry h3{font-size:40px;line-height:1.06;letter-spacing:-.7px;font-weight:850;font-stretch:84%}
+.carry p{color:var(--w72);font-size:19.5px}
+.carry p strong{color:#fff}
+
+/* 03 Inside the class */
+.learn{background:#fff}
+.learn-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:52px}
+.bc{grid-column:span 2;padding:7px;border-radius:7px;background:var(--paper);box-shadow:0 0 0 1px var(--line-soft)}
+.bc.w3{grid-column:span 3}
+.bc-in{display:flex;flex-direction:column;height:100%;padding:28px 28px 26px;background:#fff;border-radius:3px;box-shadow:0 0 0 1px var(--line-soft),0 18px 30px -24px rgba(7,34,64,.35)}
+.bc-top{display:flex;align-items:center;justify-content:space-between}
+.bc-ic{display:grid;place-items:center;width:68px;height:68px;background:var(--navy);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.bc-ic svg{width:42px;height:42px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bc-n{font-family:var(--sten);font-size:44px;line-height:1;color:rgba(7,34,64,.16);letter-spacing:1px}
+.bc-in h3{margin-top:22px;font-size:27px;line-height:1.12;letter-spacing:-.4px;font-weight:850;font-stretch:86%}
+.bc-in h3::after{content:"";display:block;width:44px;height:4px;margin-top:14px;background:var(--red)}
+.bc-in p{margin-top:14px;font-size:19.5px;line-height:1.48;color:var(--body)}
+.learn .m-only{display:none;margin-top:30px}
+
+/* 04 Who it's for, 05 Instructor */
+.fit{background:radial-gradient(120% 70% at 50% -10%,#FBF9F4,var(--paper) 50%,var(--paper-2))}
+.fit-grid{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);column-gap:84px;align-items:center}
+.fit-photo .bez>img{aspect-ratio:5/4.3;object-fit:cover;object-position:30% 30%}
+.fit-photo .tab{top:8px;left:8px}
+.fit ul{list-style:none;margin:30px 0 0;padding:0}
+.fit li{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;padding:17px 0;border-top:1px solid var(--line);font-size:21px;line-height:1.38;font-weight:600;color:var(--ink)}
+.fit li:last-child{border-bottom:1px solid var(--line)}
+.fit li svg{width:18px;height:18px;margin-top:6px;fill:var(--red)}
+.spouse{margin-top:88px;padding:8px;border-radius:8px;background:var(--navy);box-shadow:0 50px 80px -50px rgba(7,34,64,.7)}
+.spouse-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch;border:1px solid var(--w16);border-radius:3px;overflow:hidden;background:radial-gradient(110% 130% at 100% -20%,#184577,#0C2F58 34%,var(--navy) 70%)}
+.spouse figure{position:relative;min-height:340px}
+.spouse figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.spouse-t{display:flex;flex-direction:column;justify-content:center;padding:52px 56px}
+.spouse h3{margin-top:18px;font-size:46px;line-height:1.04;letter-spacing:-.9px;font-weight:850;font-stretch:84%;color:#fff}
+.spouse-t>p:not(.label){margin-top:16px;font-size:22px;line-height:1.45;color:var(--w92)}
+.inst{color:var(--w92);background:radial-gradient(100% 80% at 12% -10%,#184577,#0C2F58 30%,var(--navy) 62%,var(--navy-deep))}
+.host{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:72px;align-items:center}
+.host-ph{position:relative;padding:8px;background:var(--w08);box-shadow:0 0 0 1px var(--w16),0 60px 90px -40px rgba(0,0,0,.8);border-radius:6px}
+.host-ph img{width:100%;aspect-ratio:1/1.08;object-fit:cover;object-position:50% 12%;border-radius:2px}
+.host-ph figcaption{position:absolute;left:-18px;bottom:30px;padding:14px 24px 13px 20px;background:var(--red);color:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.host-ph figcaption b{display:block;font-size:30px;line-height:1.05;font-weight:850;font-stretch:86%}
+.host-ph figcaption span{display:block;margin-top:5px;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase}
+.host h2{font-size:56px}
+.host-bio{margin-top:22px;font-size:21.5px;line-height:1.52;color:var(--w92);max-width:27em}
+.host-pts{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--w16)}
+.host-pts li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;padding:16px 0;border-bottom:1px solid var(--w16);font-size:19.5px;line-height:1.4;color:var(--w72)}
+.host-pts svg{width:17px;height:17px;margin-top:6px;fill:var(--red-hi)}
+.host-pts b{color:#fff;font-weight:700}
+
+/* 06 FAQ */
+.faq{background:#fff}
+.faq-head{display:flex;flex-direction:column;align-items:center;text-align:center}
+.faq dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;margin:48px 0 0;border-top:3px solid var(--navy)}
+.faq dl>div{display:grid;grid-template-columns:44px minmax(0,1fr);padding:26px 0 28px;border-bottom:1px solid var(--line)}
+.faq dl i{font-style:normal;font-family:var(--sten);font-size:22px;line-height:1.3;color:var(--red)}
+.faq dt{font-size:22.5px;line-height:1.26;font-weight:800;font-stretch:90%;color:var(--ink)}
+.faq dd{margin:8px 0 0;font-size:19px;line-height:1.55;grid-column:2}
+
+/* Close */
+.close{position:relative;overflow:hidden;text-align:center;color:var(--w92);background:radial-gradient(100% 90% at 50% -20%,#1A4A80,#0C2F58 32%,var(--navy) 64%,var(--navy-deep))}
+.close-flag{position:absolute;inset:0;background:url(assets/flag-stars.webp) 50% 0/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 74%);mask-image:linear-gradient(to bottom,#000,transparent 74%)}
+.close .wrap{position:relative;padding-top:118px;padding-bottom:112px;display:flex;flex-direction:column;align-items:center}
+.close h2{font-size:58px;max-width:15em}
+.bday{width:min(680px,100%);margin-top:44px}
+.bday .win i{height:62px;background:rgba(255,255,255,.12);color:#fff;font-size:21px}
+.bday .win i.b{background:#fff;color:var(--navy)}
+.bday .win i.o{background:var(--red-hi);color:#fff}
+.bday .win-k{color:var(--w72);font-size:11.5px;grid-template-columns:1fr 2fr 1fr 3fr;text-align:left}
+.bday .win-k span:nth-child(3){text-align:center}
+.bday .win-k b{color:#fff;font-weight:600}
+.close .lede{margin-top:34px;font-size:22px;line-height:1.48;max-width:27em;color:var(--w92)}
+.close .btn{margin-top:34px}
+.close .risk{margin-top:16px}
+
+footer{background:var(--paper);padding:40px 0 46px}
+footer .wrap{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:34px;align-items:center}
+footer img{width:104px}
+footer p{font-size:14px;line-height:1.55;color:var(--muted)}
+footer p+p{margin-top:8px}
+
+/* Dialog form */
+dialog{border:0;padding:0;background:transparent;width:min(520px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;border-radius:8px}
+dialog::backdrop{background:rgba(3,15,30,.8)}
+dialog[open]{animation:pop .5s var(--spring)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.card{position:relative;padding:7px;background:#fff;border-radius:8px}
+.card-h{position:relative;padding:22px 64px 20px 24px;border-radius:3px 3px 0 0;color:#fff;background:radial-gradient(120% 160% at 0% -40%,#184577,#0C2F58 40%,var(--navy))}
+.card-h .label{color:var(--w72);font-size:11px;letter-spacing:2px}
+.card-h h2{color:#fff;font-size:32px;margin-top:10px;letter-spacing:-.5px}
+.card-h p:not(.label){margin-top:4px;font-size:16.5px;color:var(--w72);line-height:1.4}
+.x{position:absolute;top:14px;right:14px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center;font-size:0}
+.x svg{width:18px;height:18px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:22px 20px 18px;border:1px solid var(--line);border-top:0;border-radius:0 0 3px 3px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+label{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.25}
+label i{font-style:normal;font-weight:500;color:var(--muted)}
+input,select{width:100%;height:58px;padding:0 14px;border:1.5px solid rgba(7,34,64,.36);border-radius:4px;background:#fff;color:var(--ink);font-family:var(--disp);font-size:18px;font-weight:500;transition:border-color .25s var(--spring),box-shadow .25s var(--spring);appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23072240' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px;padding-right:40px}
+select:invalid{color:var(--muted)}
+input:focus,select:focus{border-color:var(--navy);box-shadow:0 0 0 4px rgba(7,34,64,.1)}
+.f.bad input,.f.bad select{border-color:var(--red);box-shadow:0 0 0 4px rgba(163,23,32,.1)}
+.err{display:none;font-size:14.5px;font-weight:600;color:var(--red);line-height:1.3}
+.f.bad .err{display:block}
+form .btn{grid-column:1/-1;width:100%;margin-top:6px}
+form .risk{grid-column:1/-1;text-align:center;margin-top:-2px}
+.consent{grid-column:1/-1;font-size:13px;line-height:1.45;color:var(--muted);text-align:center}
+
+.rv{transition:opacity 1s var(--spring),transform 1s var(--spring),filter 1s var(--spring)}
+.js .rv:not(.in){opacity:0;transform:translateY(26px);filter:blur(6px)}
+@media (prefers-reduced-motion:reduce){.js .rv:not(.in){opacity:1;transform:none;filter:none}}
+
+@media (max-width:1180px){
+  h2{font-size:44px}
+  .sit-grid,.two-top,.carry,.fit-grid{column-gap:56px}
+  .kick{left:-24px}
+  .close h2{font-size:50px}
+  .host{column-gap:48px}
+  .host h2{font-size:46px}
+  .spouse h3{font-size:38px}
+  .spouse-t{padding:40px}
+}
+@media (max-width:980px){
+  .sec{padding:72px 0}
+  h2{font-size:clamp(32px,8.6vw,44px);letter-spacing:-.7px}
+  .sec .label{margin-bottom:14px;font-size:11.5px;letter-spacing:1.8px}
+  .sit-grid,.two-top,.carry,.fit-grid{display:block}
+  .sit-photo{margin:40px 0 0;padding-bottom:44px}
+  .kick{left:14px;right:14px;bottom:0;width:auto;font-size:19.5px;padding:20px 20px 22px}
+  .calc{margin:56px -8px 0}
+  .calc-in{display:block}
+  .calc-q{padding:30px 22px 28px}
+  .calc-q h3{font-size:27px}
+  .calc-q h3{font-size:28px}
+  .calc-big{font-size:19px}
+  .calc-a{padding:26px 22px 28px;border-left:0;border-top:1px solid var(--w16)}
+  .bars{gap:12px}
+  .bars li{grid-template-columns:minmax(0,1fr);row-gap:5px}
+  .bars span{grid-row:1}
+  .bars i,.bars b{grid-column:1;grid-row:2}
+  .bars i{height:40px}
+  .bars b{font-size:26px}
+  .bigduo{margin:44px auto 0;height:auto;aspect-ratio:540/452}
+  .bigduo .idc-bar{font-size:10px;letter-spacing:1.2px}
+  .bigduo .idc-body span{font-size:14.5px;margin-top:4px}
+  .plus{width:50px;height:50px;margin:-25px 0 0 -25px}
+  .until{margin-top:56px}
+  .until ul{display:block}
+  .until li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:22px 0}
+  .until li+li{padding-left:0;border-left:0;border-top:1px solid var(--w16)}
+  .until svg{grid-row:1/3}
+  .until b{margin-top:0;font-size:21px}
+  .until span{justify-self:start;margin-top:10px}
+  .carry{margin-top:30px}
+  .carry h3{font-size:clamp(28px,7.6vw,36px)}
+  .carry p{margin-top:16px;font-size:18.5px}
+  .learn-head{display:block}
+  .learn .d-only{display:none}
+  .learn .m-only{display:block}
+  .bento{display:block;margin-top:32px}
+  .bc{margin-top:12px}
+  .bc-in{padding:22px 20px 22px}
+  .bc-in h3{font-size:24px}
+  .cta-row .btn{width:100%}
+  .cta-row .risk{max-width:none;width:100%;text-align:center}
+  .fit-photo{margin-bottom:44px}
+  .fit li{font-size:19.5px}
+  .spouse{margin:56px -8px 0}
+  .spouse-in{display:block}
+  .spouse figure{min-height:0;aspect-ratio:5/3.6}
+  .spouse-t{padding:28px 22px 30px}
+  .spouse h3{font-size:clamp(29px,8vw,38px)}
+  .spouse-t>p:not(.label){font-size:19.5px}
+  .host{display:block}
+  .host-ph{margin-right:6px}
+  .host-ph figcaption{left:-6px;bottom:22px}
+  .host-ph figcaption b{font-size:26px}
+  .host-t{margin-top:40px}
+  .host h2{font-size:clamp(32px,8.6vw,44px)}
+  .host-bio{font-size:19.5px}
+  .host-pts li{font-size:18.5px}
+  .faq-head{align-items:flex-start;text-align:left}
+  .faq dl{display:block;margin-top:30px}
+  .faq dl>div{grid-template-columns:36px minmax(0,1fr)}
+  .faq dt{font-size:21px}
+  .close .wrap{padding-top:76px;padding-bottom:78px}
+  .close h2{font-size:clamp(33px,9vw,46px)}
+  .bday .win i{height:50px;font-size:17px}
+  .bday .win-k{font-size:9.5px;letter-spacing:.6px}
+  .close .lede{font-size:19.5px}
+  .close .btn{width:100%;max-width:440px}
+  footer .wrap{display:block}
+  footer img{margin-bottom:16px}
+}
+@media (max-width:480px){
+  form{grid-template-columns:minmax(0,1fr);padding:18px 14px 16px}
+  .card-h h2{font-size:28px}
+  .win{gap:3px}
+}
+
+
+@media (max-width:1180px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 420px;column-gap:64px}
+  h1{font-size:37px}
+  .duo{left:-40px;transform:scale(.9);transform-origin:left bottom}
+}
+@media (min-width:981px) and (max-height:800px){
+  h1{font-size:35px;margin-top:16px}
+  .sub{font-size:17.5px;margin-top:14px;line-height:1.5}
+  .act{margin-top:18px}
+  .plate img{width:84px}
+  .top .label{margin-top:34px}
+  .vis{margin-top:40px}
+}
+@media (max-width:980px){
+  body{font-size:18.5px}
+  .hero-grid{display:block;padding-bottom:84px}
+  .hero-flag{inset:0;opacity:.3;-webkit-mask-image:linear-gradient(to bottom,transparent 30%,#000 62%,transparent 98%);mask-image:linear-gradient(to bottom,transparent 30%,#000 62%,transparent 98%)}
+  .top{gap:14px}
+  .plate{padding:10px 11px 14px}
+  .plate img{width:72px}
+  .top .label{margin-top:26px;font-size:11px;letter-spacing:1.6px;gap:9px}
+  .top .label .rib{width:22px;height:7px}
+  h1{margin-top:18px;font-size:clamp(25px,7vw,40px);letter-spacing:-.6px;max-width:none}
+  .h-pay{margin-top:8px}
+  .sub{margin-top:16px;font-size:17.5px;line-height:1.5}
+  .act{display:block;margin-top:20px}
+  .act .btn{width:100%}
+  .act .risk{max-width:none;margin-top:12px;text-align:center;font-size:15.5px}
+  .hostline{margin-top:26px}
+  .vis{margin:44px auto 0;max-width:460px;padding-right:14px}
+  .stamp{right:-6px;top:38px}
+  .stamp b{font-size:38px}
+  .duo{left:-8px;bottom:-46px;transform:scale(.82);transform-origin:left bottom}
+  .cap{right:36px}
+}
+@media (max-width:480px){
+  :root{--gut:max(20px,env(safe-area-inset-left))}
+  .wrap{padding-right:max(20px,env(safe-area-inset-right))}
+  .btn{font-size:20px;padding-left:22px;min-height:66px}
+  .duo{transform:scale(.78)}
+  .cap{display:none}
+  .belt li{font-size:18px;gap:20px;padding-left:20px}
+}
+</style>
+</head>
+<body>
+<main id="page">
+
+<section class="hero on-navy">
+  <div class="hero-flag" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="copy">
+      <div class="top">
+        <div class="plate"><img src="assets/valor-logo.webp" width="400" height="343" alt="Valor Insurance Solutions"></div>
+        <p class="label rise"><span class="rib"></span><span>Free 30-Minute Class <b>For Veterans</b></span></p>
+      </div>
+      <h1>
+        <span class="rise d1">If you're a veteran turning 65 in the next 12 months, one Medicare mistake can cost you every month for the rest of your life.</span>
+        <span class="h-pay rise d2"><em>Here's how to avoid it and keep every VA benefit you earned.</em></span>
+      </h1>
+      <p class="sub rise d3"><strong>VA care doesn't count as coverage for Medicare Part B.</strong> Skip it at 65 and your premium goes up 10% for every year you waited, for as long as you have it. See how veterans keep their VA care, add Medicare with no penalty, and get part of their Part B premium paid back every month.</p>
+      <div class="act rise d4">
+        <button class="btn" type="button" data-open><span data-cta>Save My Seat</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+        <p class="risk" data-under>30 minutes. No cost. Watch online or call in.</p>
+      </div>
+      <div class="hostline rise d5">
+        <img src="assets/ash-chip.webp" width="160" height="160" alt="Ash of Valor Insurance Solutions">
+        <div><b>Taught by Ash</b><span>Valor Insurance Solutions. Not affiliated with the VA or the federal Medicare program.</span></div>
+      </div>
+    </div>
+
+    <div class="vis rise d2" aria-hidden="true">
+      <figure class="frame">
+        <span class="tab">Turning 65</span>
+        <img src="assets/vet-portrait.webp" srcset="assets/vet-portrait-640.webp 640w, assets/vet-portrait.webp 1120w" sizes="(max-width:980px) 88vw, 500px" width="1120" height="1400" alt="">
+        <p class="cap"><b>Keep both.</b>The Two-Card Plan</p>
+      </figure>
+      <div class="stamp"><div><small>Part B Late Penalty</small><b>+10%</b><small>Per Year You Wait</small></div></div>
+      <div class="duo">
+        <div class="idc va"><div class="idc-bar"><span>Card 01</span><span>Stays As It Is</span></div><div class="idc-body"><b>VA Health Care</b><span>Covers you at the VA.</span></div><div class="idc-foot"><i></i><i></i><i></i></div></div>
+        <div class="idc mc"><div class="idc-bar"><span>Card 02</span><span>Goes On Top</span></div><div class="idc-body"><b>Medicare Part A and B</b><span>Covers you everywhere else.</span></div><div class="idc-foot"><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="belt" aria-hidden="true"><div class="belt-track"></div></div>
+
+
+<section class="sec sit">
+  <div class="wrap sit-grid">
+    <div class="sit-copy rv">
+      <p class="label"><span class="rib"></span><span>01 <b>The Situation</b></span></p>
+      <h2>Nobody at the VA is going to call you about this.</h2>
+      <p>You turn 65. A Medicare card shows up, or a letter does. You already have the VA, so you figure you're covered, and you set it aside.</p>
+      <p>Here's what nobody tells you. VA care is not counted as coverage for Medicare Part B. If you skip Part B now and want it later, Medicare adds a penalty to your premium. It goes up for every year you waited, and it stays on for as long as you have Part B.</p>
+    </div>
+    <figure class="sit-photo rv">
+      <div class="bez"><img src="assets/letter.webp" srcset="assets/letter-900.webp 900w, assets/letter.webp 1520w" sizes="(max-width:980px) 92vw, 560px" width="1520" height="1140" loading="lazy" alt="A man in his sixties reading a letter at his table at home"></div>
+      <blockquote class="kick">The veterans who get hit with it didn't do anything wrong. They just weren't told.</blockquote>
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="calc on-navy rv">
+      <div class="calc-in">
+        <div class="calc-q">
+          <p class="label"><span class="rib"></span><span>What Waiting Costs</span></p>
+          <h3>Every year you wait adds 10% to your Part B premium.</h3>
+          <p class="calc-big">And you pay it every month, for as long as you have Part B.</p>
+          <p class="calc-rule">Federal rule: 10% for each full 12 months you could have had Part B and didn't.</p>
+        </div>
+        <div class="calc-a">
+          <ul class="bars">
+            <li style="--w:10%"><span>Wait 1 Year</span><i></i><b>+10%</b></li>
+            <li style="--w:20%"><span>Wait 2 Years</span><i></i><b>+20%</b></li>
+            <li style="--w:30%"><span>Wait 3 Years</span><i></i><b>+30%</b></li>
+            <li style="--w:50%"><span>Wait 5 Years</span><i></i><b>+50%</b></li>
+            <li style="--w:100%"><span>Wait 10 Years</span><i></i><b>+100%</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec two on-navy">
+  <div class="wrap">
+    <div class="two-top">
+      <div class="rv">
+        <p class="label"><span class="rib"></span><span>02 <b>The Two-Card Plan</b></span></p>
+        <h2><span>The VA is one door.</span><span><em>Medicare is a second one.</em></span></h2>
+        <p>The VA covers you at the VA. That works great until the nearest VA hospital is two hours away, the wait is six weeks, or you're in an ambulance headed to whatever ER is closest.</p>
+      </div>
+      <div class="bigduo rv" role="img" aria-label="Two cards carried together: VA Health Care and Medicare"><div class="idc va"><div class="idc-bar"><span>Card 01</span><span>Stays As It Is</span></div><div class="idc-body"><b>VA Health Care</b><span>Covers you at the VA.</span></div><div class="idc-foot"><i></i><i></i><i></i></div></div><div class="idc mc"><div class="idc-bar"><span>Card 02</span><span>Goes On Top</span></div><div class="idc-body"><b>Medicare Part A and B</b><span>Covers you everywhere else.</span></div><div class="idc-foot"><i></i><i></i><i></i></div></div><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+    </div>
+    <div class="until rv">
+      <ul>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28s9-8.2 9-15a9 9 0 10-18 0c0 6.800 9 15 9 15z"/><circle cx="16" cy="13" r="3.2"/></svg><b>The nearest VA hospital is two hours away.</b><span>Card 02 Covers It</span></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="2"/><path d="M5 13h22M11 4v6M21 4v6M11 19h4M11 23h8"/></svg><b>The wait is six weeks.</b><span>Card 02 Covers It</span></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22V10a1 1 0 011-1h14v13M18 13h6l5 5v4h-2M3 22h2m6 0h10"/><circle cx="8" cy="23" r="3"/><circle cx="24" cy="23" r="3"/><path d="M11 12v5M8.500 14.500h5"/></svg><b>You're in an ambulance headed to whatever ER is closest.</b><span>Card 02 Covers It</span></li>
+      </ul>
+    </div>
+    <div class="carry rv">
+      <h3>Medicare covers you everywhere else.</h3>
+      <p><strong>You don't pick one. You carry both.</strong> We call it the Two-Card Plan. Your VA care stays exactly as it is, and Medicare goes on top of it. Set up right, some veterans even get part of their Part B premium paid back to them every month.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec learn">
+  <div class="wrap">
+    <div class="learn-head rv">
+      <div><p class="label"><span class="rib"></span><span>03 <b>Inside the Class</b></span></p><h2>What we cover in 30 minutes</h2></div>
+      <div class="cta-row d-only"><button class="btn" type="button" data-open><span data-cta>Save My Seat</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button><p class="risk" data-under>30 minutes. No cost. Watch online or call in.</p></div>
+    </div>
+    <div class="bento">
+      <article class="bc rv"><div class="bc-in"><div class="bc-top"><span class="bc-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l10 3.500v7.500c0 6.500-4.300 10.800-10 13-5.700-2.200-10-6.500-10-13V7.500z"/><path d="M16 11v9M11.500 15.500h9"/></svg></span><span class="bc-n">01</span></div><h3>VA Care And Medicare</h3><p>What the VA covers, what it doesn't, and where Medicare fills the gap.</p></div></article>
+      <article class="bc rv"><div class="bc-in"><div class="bc-top"><span class="bc-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="2"/><path d="M5 13h22M11 4v6M21 4v6"/><path d="M11.500 20.500l3 3 6-6.500"/></svg></span><span class="bc-n">02</span></div><h3>Your 7-Month Window</h3><p>Your 7-month sign-up window, and exactly what it costs to miss it.</p></div></article>
+      <article class="bc rv"><div class="bc-in"><div class="bc-top"><span class="bc-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="19" height="13" rx="2"/><rect x="10" y="13" width="19" height="13" rx="2"/><path d="M10 18h19"/></svg></span><span class="bc-n">03</span></div><h3>The Two-Card Plan</h3><p>How to add Medicare without touching your VA benefits.</p></div></article>
+      <article class="bc w3 rv"><div class="bc-in"><div class="bc-top"><span class="bc-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="8"/><path d="M11 19l-2.500 9 7.500-4 7.500 4-2.500-9"/><path d="M16 8l1.200 2.600 2.800.3-2.100 1.900.6 2.800-2.500-1.400-2.500 1.400.6-2.800-2.100-1.900 2.800-.3z"/></svg></span><span class="bc-n">04</span></div><h3>Tricare For Life And CHAMPVA</h3><p>What changes if you have Tricare for Life or CHAMPVA.</p></div></article>
+      <article class="bc w3 rv"><div class="bc-in"><div class="bc-top"><span class="bc-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M19.500 12.500c-.6-1.200-1.900-2-3.500-2-2 0-3.500 1.100-3.500 2.700 0 3.800 7 1.800 7 5.600 0 1.600-1.500 2.700-3.500 2.700-1.700 0-3.100-.8-3.600-2.100M16 8.500v15"/></svg></span><span class="bc-n">05</span></div><h3>The Part B Giveback</h3><p>What it is, who can get it, and how to find out if it's offered where you live.</p></div></article>
+    </div>
+    <div class="cta-row m-only"><button class="btn" type="button" data-open><span data-cta>Save My Seat</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button><p class="risk" data-under>30 minutes. No cost. Watch online or call in.</p></div>
+  </div>
+</section>
+
+<section class="sec fit">
+  <div class="wrap">
+    <div class="fit-grid">
+      <figure class="fit-photo rv"><div class="bez"><img src="assets/vets-talking.webp" width="1500" height="1052" loading="lazy" alt="A veteran in his sixties smiling while talking with a fellow service member"></div></figure>
+      <div class="rv">
+        <p class="label"><span class="rib"></span><span>04 <b>Who It's For</b></span></p>
+        <h2>This class is for you if</h2>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg><span>You're a veteran turning 65 in the next 12 months.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg><span>You use the VA, Tricare, or CHAMPVA for your care.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg><span>You've gotten Medicare mail and don't know what to do with it.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg><span>You'd rather hear the rules straight than sit through a sales pitch.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="spouse on-navy rv">
+      <div class="spouse-in">
+        <figure><img src="assets/couple.webp" width="1400" height="1120" loading="lazy" alt="A husband and wife in their sixties watching together on a laptop at home"></figure>
+        <div class="spouse-t">
+          <p class="label"><span class="rib"></span><span>Spouses Welcome</span></p>
+          <h3>We recommend bringing your spouse.</h3>
+          <p>Spouses are welcome. Most of them have the same questions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec inst on-navy">
+  <div class="wrap">
+    <div class="host rv">
+      <figure class="host-ph"><img src="assets/ash.webp" width="776" height="776" loading="lazy" alt="Ash, Valor Insurance Solutions"><figcaption><b>Ash</b><span>Valor Insurance Solutions</span></figcaption></figure>
+      <div class="host-t">
+        <p class="label"><span class="rib"></span><span>05 <b>Your Instructor</b></span></p>
+        <h2>Who's teaching this</h2>
+        <p class="host-bio">Ash is with Valor Insurance Solutions, and he teaches this class himself. He walks veterans and their spouses through how Medicare works next to their VA care, in plain English.</p>
+        <ul class="host-pts">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.400L12 17.900l-6.600 3.800L7 14.300l-5.600-5 7.500-.8z"/></svg><span><b>The class is education.</b> You hear the rules straight.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.400L12 17.900l-6.600 3.800L7 14.300l-5.600-5 7.500-.8z"/></svg><span><b>Thirty minutes.</b> Watch online or call in by phone.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.400L12 17.900l-6.600 3.800L7 14.300l-5.600-5 7.500-.8z"/></svg><span><b>Want help afterward?</b> You can book a one-on-one with Ash. That's your call.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq">
+  <div class="wrap">
+    <div class="faq-head rv"><p class="label"><span class="rib"></span><span>06 <b>Questions</b></span></p><h2>Frequently Asked Questions</h2></div>
+    <dl class="rv">
+      <div><i>Q</i><dt>Will Medicare mess with my VA benefits?</dt><dd>No. They're two separate programs. You keep both and use whichever one makes sense that day.</dd></div>
+      <div><i>Q</i><dt>I'm on Tricare for Life. Does this apply to me?</dt><dd>Yes. Tricare for Life requires you to have Medicare Part A and Part B. We'll walk through it.</dd></div>
+      <div><i>Q</i><dt>Is someone going to sell me something?</dt><dd>The class is education. If you want help with your own situation afterward, you can book a one-on-one. That's your call.</dd></div>
+      <div><i>Q</i><dt>What does it cost?</dt><dd>Nothing.</dd></div>
+      <div><i>Q</i><dt>I'm not good with computers.</dt><dd>You can call in by phone and just listen.</dd></div>
+      <div><i>Q</i><dt>What if I already turned 65?</dt><dd>Come anyway. There may still be options, and the sooner you know the better.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="close on-navy">
+  <div class="close-flag" aria-hidden="true"></div>
+  <div class="wrap rv">
+    <h2>Thirty minutes now beats a penalty you pay for the rest of your life.</h2>
+    <button class="btn" type="button" data-open><span data-cta>Save My Seat</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button><p class="risk" data-under>30 minutes. No cost. Watch online or call in.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/valor-logo.webp" width="400" height="343" loading="lazy" alt="Valor Insurance Solutions">
+    <div>
+      <p>Valor Insurance Solutions is not affiliated with, connected to or endorsed by the U.S. Department of Veterans Affairs, the U.S. government or the federal Medicare program. This class is for educational purposes. No plan-specific benefits or costs are discussed.</p>
+      <p>&copy; <span data-year>2026</span> Valor Insurance Solutions. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<dialog id="dlg" aria-label="Save your seat">
+  <div class="card">
+    <div class="card-h">
+      <p class="label"><span class="rib"></span><span>Free Class For Veterans</span></p>
+      <h2>Save Your Seat</h2>
+      <p>30 minutes. Veterans and their spouses.</p>
+      <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button>
+    </div>
+    <form id="reg" novalidate>
+      <div class="f full"><label for="full_name">Full Name</label><input id="full_name" name="full_name" type="text" autocomplete="name" required><span class="err">Please add your first and last name.</span></div>
+      <div class="f full"><label for="email">Email Address</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required><span class="err">Please add a working email address.</span></div>
+      <div class="f full"><label for="phone">Phone Number <i>(for a reminder)</i></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><span class="err">Please add a 10-digit phone number.</span></div>
+      <button class="btn" type="submit"><span data-cta>Save My Seat</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+      <p class="risk" data-under>30 minutes. No cost. Watch online or call in.</p>
+      <p class="consent">By saving your seat you agree to get reminders about this class by text and email. Message and data rates may apply. Reply STOP to opt out.</p>
+    </form>
+  </div>
+</dialog>
+
+<script>
+(function(){var s='<svg viewBox="0 0 24 24"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg>',w=['VA Health Care','TRICARE For Life','CHAMPVA','Spouses Welcome','30 Minutes','No Cost','Watch Online Or Call In'],u='<ul>'+w.map(function(x){return '<li>'+x+s+'</li>'}).join('')+'</ul>';document.querySelector('.belt-track').innerHTML=u+u+u+u;})();
+
+/* ============ SETTINGS: the only things to fill in before launch ============ */
+var CONFIG = {
+  EVENT_START: "",   // class date and time, e.g. "2027-01-14T18:00:00-05:00". Empty = no date shown anywhere.
+  TZ_LABEL: "",      // e.g. "Eastern". Shown after the time.
+  TZ: "",            // matching zone name, e.g. "America/New_York". Keeps the time right for every visitor.
+  WEBHOOK: "",       // GoHighLevel inbound webhook URL. Empty = safe preview (nothing is sent).
+  THANKS: "confirmed.html"
+};
+/* ============================================================================ */
+(function(){
+  var d=document, $=function(s,r){return (r||d).querySelector(s)}, $$=function(s,r){return [].slice.call((r||d).querySelectorAll(s))};
+  d.documentElement.classList.add('js');
+  $$('[data-year]').forEach(function(n){n.textContent=new Date().getFullYear()});
+
+  /* Date: one constant fills every button and the line under it */
+  var TZ=CONFIG.TZ||undefined;
+  var ev=CONFIG.EVENT_START?new Date(CONFIG.EVENT_START):null;
+  if(ev&&!isNaN(ev)){
+    var day=ev.toLocaleDateString('en-US',{timeZone:TZ,weekday:'long'});
+    var time=ev.toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).replace(':00','')+(CONFIG.TZ_LABEL?' '+CONFIG.TZ_LABEL:'');
+    $$('[data-cta]').forEach(function(n){n.textContent='Save My Seat for '+day});
+    $$('[data-under]').forEach(function(n){n.textContent=day+' at '+time+'. 30 minutes. No cost. Watch online or call in.'});
+  }
+
+  /* Scroll reveals */
+  var rv=$$('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(n){io.observe(n)});
+  } else rv.forEach(function(n){n.classList.add('in')});
+
+
+  /* The form lives in a dialog. Every button on the page opens it. */
+  var form=$('#reg'), dlg=$('#dlg');
+  function openDlg(){
+    if(dlg.showModal)dlg.showModal(); else dlg.setAttribute('open','');
+    setTimeout(function(){$('#full_name').focus()},80);
+  }
+  function closeDlg(){ if(dlg.close)dlg.close(); else dlg.removeAttribute('open'); }
+  dlg.addEventListener('click',function(e){if(e.target===dlg)closeDlg()});
+  $$('[data-open]').forEach(function(b){b.addEventListener('click',openDlg)});
+  $$('[data-close]').forEach(function(b){b.addEventListener('click',closeDlg)});
+
+  /* Phone: format as they type */
+  var ph=$('#phone');
+  ph.addEventListener('input',function(){
+    var v=ph.value.replace(/\D/g,''); if(v.length===11&&v[0]==='1')v=v.slice(1); v=v.slice(0,10);
+    ph.value=v.length>6?'('+v.slice(0,3)+') '+v.slice(3,6)+'-'+v.slice(6):v.length>3?'('+v.slice(0,3)+') '+v.slice(3):v;
+  });
+
+  var rules={
+    full_name:function(v){return /\S+\s+\S+/.test(v.trim())},
+    phone:function(v){return v.replace(/\D/g,'').length===10},
+    email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())}
+  };
+  function check(el){var ok=rules[el.name](el.value); el.closest('.f').classList.toggle('bad',!ok); el.setAttribute('aria-invalid',ok?'false':'true'); return ok;}
+  $$('input,select',form).forEach(function(el){
+    el.addEventListener('blur',function(){if(el.value)check(el)});
+    el.addEventListener('input',function(){if(el.closest('.f').classList.contains('bad'))check(el)});
+    el.addEventListener('change',function(){if(el.closest('.f').classList.contains('bad'))check(el)});
+  });
+
+  /* Prefill from a GHL link: ?first_name=&email=&phone= */
+  try{var q=new URLSearchParams(location.search);['full_name','email','phone'].forEach(function(k){if(q.get(k)){form[k].value=q.get(k);if(k==='phone')ph.dispatchEvent(new Event('input'))}})}catch(e){}
+
+  var sending=false;
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); if(sending)return;
+    var els=$$('input,select',form), bad=els.filter(function(el){return !check(el)});
+    if(bad.length){bad[0].focus();return;}
+    sending=true; var btn=$('button[type=submit]',form); btn.disabled=true; $('[data-cta]',btn).textContent='Saving Your Seat';
+    var full=form.full_name.value.trim().replace(/\s+/g,' '), sp=full.indexOf(' ');
+    var q2=new URLSearchParams(location.search), data={
+      full_name:full, first_name:full.slice(0,sp), last_name:full.slice(sp+1), phone:'+1'+form.phone.value.replace(/\D/g,''), email:form.email.value.trim(),
+      source:'T65 Veteran Webinar', page:location.origin+location.pathname,
+      event_start:CONFIG.EVENT_START||'', submitted_at:new Date().toISOString()
+    };
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){if(q2.get(k))data[k]=q2.get(k)});
+    try{sessionStorage.setItem('valor_seat',JSON.stringify({first_name:data.first_name}))}catch(e){}
+    var go=function(){location.href=CONFIG.THANKS};
+    if(!CONFIG.WEBHOOK){try{localStorage.setItem('valor_preview_lead',JSON.stringify(data))}catch(e){} setTimeout(go,350); return;}
+    /* Never make them wait on the webhook: move on after 1.8s either way */
+    var done=false, fin=function(){if(!done){done=true;go()}};
+    setTimeout(fin,1800);
+    try{fetch(CONFIG.WEBHOOK,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()}).then(fin,fin)}catch(err){fin()}
+  });
+})();
+</script>
+<script async src="https://javmartz04-ship-it.github.io/brandridge-tracker/t.js" data-client="valor-insurance" data-name="Valor Insurance Solutions" data-funnel="T65 Veteran Webinar"></script>
+</body>
+</html>
