@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Seat Is Saved | Valor Insurance Solutions</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/valor-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Mono:wght@500;600&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#072240;--navy-2:#0E3157;--navy-3:#16406F;--navy-deep:#030F1E;--red:#A31720;--red-hi:#C01E29;--paper:#F5F1E8;--paper-2:#EDE7DA;--ink:#072240;--body:#2B3A52;--muted:#5A6577;--line:rgba(7,34,64,.17);--line-soft:rgba(7,34,64,.09);
+  --w92:rgba(255,255,255,.92);--w72:rgba(255,255,255,.74);--w16:rgba(255,255,255,.16);--w08:rgba(255,255,255,.08);
+  --disp:"Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--sten:"Stardos Stencil","Archivo",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--spring:cubic-bezier(.32,.72,0,1);--cut:12px}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--disp);font-size:19px;line-height:1.58;color:var(--body);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ol{margin:0}
+h1,h2,h3{font-stretch:86%;font-weight:850;color:var(--ink);text-wrap:balance}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
+.rib{display:inline-block;flex:none;width:30px;height:9px;border-radius:1px;background:linear-gradient(90deg,var(--red) 0 26%,#fff 26% 37%,var(--navy-3) 37% 63%,#fff 63% 74%,var(--red) 74%);box-shadow:0 0 0 1px rgba(7,34,64,.25)}
+.label{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
+.label b{font-weight:600;color:var(--ink)}
+.top{position:relative;overflow:hidden;color:var(--w92);background:radial-gradient(100% 90% at 50% -20%,#1A4A80,#0C2F58 32%,var(--navy) 64%,var(--navy-deep))}
+.flag{position:absolute;inset:0;background:url(assets/flag-stars.webp) 50% 0/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 80%);mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+.top .wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:84px}
+.plate{background:#fff;padding:14px 16px 20px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px))}
+.plate img{width:96px}
+.ok{position:relative;margin-top:44px;transform:rotate(-4deg);padding:5px;border:3px solid #fff;border-radius:5px}
+.ok span{display:block;border:1.5px solid #fff;border-radius:2px;padding:9px 20px 6px;font-family:var(--sten);font-size:24px;letter-spacing:3px;line-height:1;color:#fff;text-transform:uppercase}
+h1{color:#fff;margin-top:26px;font-size:64px;line-height:1.02;letter-spacing:-1.2px}
+h1 span{display:block}
+h1 .em{margin-top:14px}
+h1 .em i{font-style:normal;background:var(--red);padding:.06em .3em .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sub{margin-top:26px;font-size:21px;line-height:1.5;max-width:28em;color:var(--w92)}
+.sub strong{color:#fff}
+.when{display:grid;grid-template-columns:104px minmax(0,1fr);margin-top:36px;padding:7px;background:var(--w08);box-shadow:0 0 0 1px var(--w16);border-radius:7px;text-align:left;width:min(480px,100%)}
+.when-date{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--red);color:#fff;border-radius:3px 0 0 3px;padding:14px 0}
+.when-date small{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.when-date b{font-family:var(--sten);font-size:46px;line-height:1}
+.when-info{background:#fff;border-radius:0 3px 3px 0;padding:16px 20px;color:var(--body);font-size:16.5px;line-height:1.4}
+.when-info b{display:block;font-size:21px;font-weight:850;font-stretch:88%;color:var(--ink)}
+.when-info span{display:block}
+.cal{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:8px 26px;color:#fff;font-size:18.5px;font-weight:800;font-stretch:92%;text-decoration:none;transition:transform .5s var(--spring)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--red-hi),var(--red) 58%,#8F141C);clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.btn.ghost::before{background:rgba(255,255,255,.16)}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible{outline:3px solid #F4B41A;outline-offset:3px}
+.next{padding:96px 0 104px;background:radial-gradient(120% 70% at 50% -10%,#FBF9F4,var(--paper) 50%,var(--paper-2))}
+.next h2{font-size:46px;line-height:1.05;letter-spacing:-.8px;margin-top:18px}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+li{padding:7px;border-radius:7px;background:rgba(7,34,64,.05);box-shadow:0 0 0 1px var(--line-soft)}
+li>div{height:100%;padding:26px 24px 26px;background:#fff;border-radius:3px;box-shadow:0 0 0 1px var(--line-soft),0 18px 30px -24px rgba(7,34,64,.35)}
+li b{font-family:var(--sten);font-size:30px;line-height:1;color:var(--red);letter-spacing:1px}
+li h3{font-size:23px;line-height:1.18;margin-top:14px}
+li p{margin-top:8px;font-size:18px;line-height:1.5}
+.wbox{margin-top:16px;padding:7px;border-radius:8px;background:var(--navy);box-shadow:0 50px 80px -50px rgba(7,34,64,.7)}
+.wbox-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:36px 38px;border:1px solid var(--w16);border-radius:3px;color:var(--w92);background:radial-gradient(110% 130% at 0% -20%,#184577,#0C2F58 34%,var(--navy) 70%)}
+.wbox .label{color:var(--w72)}
+.window{margin-top:14px;font-size:19px;line-height:1.5;color:var(--w92)}
+.window strong{display:block;color:#fff;font-size:26px;line-height:1.2;font-weight:850;font-stretch:88%;margin-bottom:8px}
+.window small{display:block;margin-top:12px;font-size:14.5px;color:var(--w72)}
+.win{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.win i{display:grid;place-items:center;height:64px;background:rgba(255,255,255,.12);font-style:normal;font-family:var(--sten);font-size:16px;letter-spacing:.5px;color:#fff;text-transform:uppercase}
+.win i.o{background:var(--red-hi)}
+.win i.b{background:#fff;color:var(--navy)}
+.win-k{display:grid;grid-template-columns:3fr 1fr 3fr;gap:5px;margin-top:9px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--w72)}
+.win-k span:nth-child(2){text-align:center;color:#fff}
+.win-k span:nth-child(3){text-align:right}
+footer{background:var(--paper);padding:34px 0 44px;border-top:1px solid var(--line-soft)}
+footer p{font-size:14px;line-height:1.55;color:var(--muted)}
+footer p+p{margin-top:8px}
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(18px);filter:blur(6px);animation:rise 1s var(--spring) forwards}
+  .rise.d1{animation-delay:.15s}.rise.d2{animation-delay:.3s}
+  @keyframes rise{to{opacity:1;transform:none;filter:none}}
+  .ok{animation:ok .7s .5s var(--spring) both}
+  @keyframes ok{from{opacity:0;transform:rotate(-4deg) scale(1.7)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+}
+@media (max-width:860px){
+  body{font-size:18.5px}
+  .top .wrap{padding-bottom:60px}
+  .plate{padding:10px 11px 14px}.plate img{width:72px}
+  .ok{margin-top:32px}.ok span{font-size:19px}
+  h1{font-size:clamp(36px,10.4vw,52px);letter-spacing:-.8px}
+  .sub{font-size:19px}
+  .cal{flex-direction:column;width:100%}
+  .next{padding:64px 0 72px}
+  .next h2{font-size:clamp(31px,8.4vw,40px)}
+  ol{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:28px}
+  .wbox-in{display:block;padding:26px 20px}
+  .wbox-vis{margin-top:24px}
+  .win{gap:3px}.win i{height:52px;font-size:13px}
+  .win-k{font-size:9.5px;letter-spacing:.6px}
+}
+</style>
+</head>
+<body>
+<main id="page">
+<section class="top">
+  <div class="flag" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="plate"><img src="assets/valor-logo.webp" width="400" height="343" alt="Valor Insurance Solutions"></div>
+    <div class="ok" aria-hidden="true"><span>Seat Confirmed</span></div>
+    <h1><span class="rise" data-hello>You're In.</span><span class="em rise d1"><i>Your Seat Is Saved.</i></span></h1>
+    <p class="sub rise d2" data-sub>We'll send the day, the time and your link by <strong>text and email</strong>. Keep an eye out for a message from Valor Insurance Solutions.</p>
+    <div class="when" data-when-card hidden>
+      <div class="when-date"><small data-mon></small><b data-dnum></b></div>
+      <div class="when-info"><b data-dline></b><span data-tline></span><span>30 minutes. Watch online or call in.</span></div>
+    </div>
+    <div class="cal" data-cal hidden>
+      <a class="btn" data-gcal target="_blank" rel="noopener">Add To Google Calendar</a>
+      <a class="btn ghost" data-ics download="valor-medicare-class.ics">Add To Apple Or Outlook</a>
+    </div>
+  </div>
+</section>
+
+<section class="next">
+  <div class="wrap">
+    <p class="label"><span class="rib"></span><span>Before <b>The Class</b></span></p>
+    <h2>Three things to do now</h2>
+    <ol>
+      <li><div><b>01</b><h3>Watch for our text and email.</h3><p>Your link and the call-in number come that way. If the email isn't in your inbox, check the spam folder.</p></div></li>
+      <li><div><b>02</b><h3>Set aside your Medicare mail.</h3><p>Don't sign it and don't toss it. Keep it next to you during the class.</p></div></li>
+      <li><div><b>03</b><h3>Invite your spouse.</h3><p>Spouses are welcome. Most of them have the same questions.</p></div></li>
+    </ol>
+    <div class="wbox" data-wbox hidden>
+      <div class="wbox-in">
+        <div>
+          <p class="label"><span class="rib"></span><span>Your Sign-Up Window</span></p>
+          <p class="window" data-window hidden></p>
+        </div>
+        <div class="wbox-vis" aria-hidden="true">
+          <div class="win"><i class="o" data-wcell></i><i data-wcell></i><i data-wcell></i><i class="b" data-wcell></i><i data-wcell></i><i data-wcell></i><i data-wcell></i></div>
+          <div class="win-k"><span>Opens</span><span>65</span><span>Closes</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Valor Insurance Solutions is not affiliated with, connected to or endorsed by the U.S. Department of Veterans Affairs, the U.S. government or the federal Medicare program. This class is for educational purposes. No plan-specific benefits or costs are discussed.</p>
+    <p>&copy; <span data-year>2026</span> Valor Insurance Solutions. All rights reserved.</p>
+  </div>
+</footer>
+<script>
+/* Keep these two the same as on the registration page */
+var CONFIG = {
+  EVENT_START: "",   // e.g. "2027-01-14T18:00:00-05:00"
+  TZ_LABEL: "",      // e.g. "Eastern"
+  TZ: "",            // matching zone name, e.g. "America/New_York". Keeps the time right for every visitor.
+  JOIN_URL: ""       // webinar link, added to the calendar entry when set
+};
+(function(){
+  var d=document,$=function(s){return d.querySelector(s)};
+  $('[data-year]').textContent=new Date().getFullYear();
+  var seat={}; try{seat=JSON.parse(sessionStorage.getItem('valor_seat')||'{}')}catch(e){}
+  var q=new URLSearchParams(location.search); var name=(seat.first_name||q.get('first_name')||'').replace(/[<>]/g,'').trim().split(' ')[0];
+  if(name){name=name.charAt(0).toUpperCase()+name.slice(1); $('[data-hello]').textContent="You're In, "+name+".";}
+
+  var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var bm=M.indexOf(seat.birth_month||'');
+  if(bm>-1){
+    var open=M[(bm+9)%12], shut=M[(bm+3)%12], w=$('[data-window]');
+    w.innerHTML='<strong>Your Medicare sign-up window opens in '+open+' and closes at the end of '+shut+'.</strong>We\'ll show you what to do inside it.<small>If your birthday falls on the 1st of the month, everything moves one month earlier.</small>';
+    w.hidden=false;
+    var cells=d.querySelectorAll('[data-wcell]'); for(var i=0;i<7;i++){cells[i].textContent=i===3?M[bm].slice(0,3):M[(bm+9+i)%12].slice(0,3)}
+    $('[data-wbox]').hidden=false;
+  }
+
+  var TZ=CONFIG.TZ||undefined;
+  var ev=CONFIG.EVENT_START?new Date(CONFIG.EVENT_START):null;
+  if(ev&&!isNaN(ev)){
+    var day=ev.toLocaleDateString('en-US',{timeZone:TZ,weekday:'long'}), mon=ev.toLocaleDateString('en-US',{timeZone:TZ,month:'long'});
+    var time=ev.toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).replace(':00','')+(CONFIG.TZ_LABEL?' '+CONFIG.TZ_LABEL:'');
+    $('[data-mon]').textContent=ev.toLocaleDateString('en-US',{timeZone:TZ,month:'short'}); $('[data-dnum]').textContent=ev.toLocaleDateString('en-US',{timeZone:TZ,day:'numeric'});
+    $('[data-dline]').textContent=day+', '+mon+' '+ev.toLocaleDateString('en-US',{timeZone:TZ,day:'numeric'}); $('[data-tline]').textContent=time;
+    $('[data-when-card]').hidden=false;
+    $('[data-sub]').innerHTML='See you <strong>'+day+' at '+time+'</strong>. Your link and the call-in number are on their way by text and email.';
+    var end=new Date(ev.getTime()+30*60000), z=function(x){return x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')};
+    var title='Medicare Class for Veterans (Valor Insurance Solutions)', det='Free 30-minute class. Watch online or call in.'+(CONFIG.JOIN_URL?' Join: '+CONFIG.JOIN_URL:' Your link is in the text and email from Valor Insurance Solutions.');
+    $('[data-gcal]').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+z(ev)+'/'+z(end)+'&details='+encodeURIComponent(det);
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Valor Insurance Solutions//Class//EN','BEGIN:VEVENT','UID:valor-t65-'+z(ev)+'@valor','DTSTAMP:'+z(new Date()),'DTSTART:'+z(ev),'DTEND:'+z(end),'SUMMARY:'+title,'DESCRIPTION:'+det.replace(/,/g,'\\,'),'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Class starts in 15 minutes','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    $('[data-ics]').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+    $('[data-cal]').hidden=false;
+  }
+})();
+</script>
+<script async src="https://javmartz04-ship-it.github.io/brandridge-tracker/t.js" data-client="valor-insurance" data-name="Valor Insurance Solutions" data-funnel="T65 Veteran Webinar"></script>
+</body>
+</html>
